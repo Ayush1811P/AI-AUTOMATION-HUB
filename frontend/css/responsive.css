@@ -1,0 +1,315 @@
+/* ============================================================
+   WTS AI AGENT — Intentional responsive tuning
+   Base is fluid-first (clamp, minmax, auto-fit). This file
+   fine-tunes each device category and handles landscape /
+   short-height / safe-area cases.
+
+   Device categories:
+   · < 480px            extra-small mobile
+   · 480px–767px        standard mobile → small tablet
+   · 768px–1023px       tablet
+   · 1024px–1439px      laptop / desktop (sidebar appears)
+   · 1440px–1919px      large desktop
+   · >= 1920px          ultra-wide (controlled max-widths)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. Home choice cards — container-driven
+   Side by side when the container is wide enough, stacked below.
+   ------------------------------------------------------------ */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 0.7rem + 1.4vw, 1.5rem);
+}
+
+@media (max-width: 719.98px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------
+   2. Create Step 2 — editor | preview two-column split
+   Only when both columns stay comfortable (>= 900px viewport).
+   ------------------------------------------------------------ */
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--section-gap);
+  align-items: start;
+}
+
+.split__right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+
+  .split__right {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+
+/* ------------------------------------------------------------
+   2b. Dialogs on phones: centered modal → bottom sheet
+   ------------------------------------------------------------ */
+@media (max-width: 639.98px) {
+  .overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .dialog {
+    max-width: 100%;
+    width: 100%;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-height: min(88dvh, 560px);
+    padding: var(--space-5) var(--space-4)
+             calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    transform: translateY(100%);
+    transition: transform var(--t-slow) var(--ease-out);
+  }
+
+  .overlay--open .dialog {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   3. Extra-small mobile (< 360px): tighten only what needs it
+   ------------------------------------------------------------ */
+@media (max-width: 359.98px) {
+  :root {
+    --main-pad-x: 0.875rem;
+  }
+
+  .autolist__item {
+    gap: var(--space-3);
+  }
+
+  .autolist__counts {
+    gap: var(--space-2);
+  }
+
+  .stepper__step-label {
+    display: none; /* keep just the numbered circles + bar */
+  }
+
+  .page-head__actions .btn,
+  .filesummary__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .counts__value {
+    font-size: 1.2rem;
+  }
+
+  .dialog__actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog__actions .btn {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------
+   4. Small mobile → small tablet: single-column comfort
+   ------------------------------------------------------------ */
+@media (min-width: 360px) and (max-width: 479.98px) {
+  .sticky-actions {
+    flex-direction: column;
+  }
+
+  .sticky-actions .btn {
+    width: 100%;
+    flex: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   5. Tablet (768px–1023px): breathe; occasional 2-col
+   ------------------------------------------------------------ */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  :root {
+    --main-pad-x: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  /* Validation breakdown can go 2-up on tablets */
+  .validrow {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .counts__value {
+    font-size: 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   6. Desktop (>= 1024px): sidebar + workspace
+   ------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  :root {
+    --main-pad-x: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .main {
+    padding-bottom: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .validrow {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .counts__value {
+    font-size: 1.625rem;
+  }
+
+  /* Denser history rows on desktop */
+  .autolist__item {
+    padding-block: 0.9rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   7. Large desktop (>= 1440px): expand lists, keep reading width
+   ------------------------------------------------------------ */
+@media (min-width: 1440px) {
+  .autolist__item {
+    padding-block: 1rem;
+  }
+
+  .counts {
+    gap: var(--space-3);
+  }
+}
+
+/* ------------------------------------------------------------
+   8. Ultra-wide (>= 1920px): controlled expansion
+   Content stays in max-width containers; history and lists may
+   use the wider container. Forms/editor stay comfortable.
+   ------------------------------------------------------------ */
+@media (min-width: 1920px) {
+  .container--wide {
+    max-width: 1480px;
+  }
+}
+
+/* ------------------------------------------------------------
+   9. Landscape + short viewport heights
+   Keep navigation usable and content reachable without 100vh
+   assumptions. Sidebar becomes scrollable; dialogs scroll.
+   ------------------------------------------------------------ */
+@media (max-height: 560px) and (orientation: landscape) {
+  .sidebar {
+    height: 100dvh;
+  }
+
+  .sidebar__head {
+    padding-block: var(--space-3);
+  }
+
+  .overlay {
+    align-items: flex-start;
+    padding-top: max(var(--space-4), env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+  }
+
+  .dialog {
+    max-height: 100%;
+    margin: 0 auto;
+  }
+
+  .coming {
+    padding-block: var(--space-6);
+  }
+}
+
+/* Mobile landscape: shrink fixed bars so content fits */
+@media (max-height: 500px) and (max-width: 1023.98px) {
+  .topbar {
+    height: calc(46px + env(safe-area-inset-top, 0px));
+  }
+
+  .bottomnav__item {
+    min-height: 44px;
+  }
+
+  .main {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sticky-actions {
+    padding-top: var(--space-2);
+    padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ------------------------------------------------------------
+   10. Log detail: table on desktop, stacked cards on mobile
+   ------------------------------------------------------------ */
+@media (max-width: 639.98px) {
+  .table-wrap {
+    display: none;
+  }
+
+  .logcards {
+    display: flex;
+  }
+}
+
+/* ------------------------------------------------------------
+   11. Bottom-nav safe-area & toast placement
+   ------------------------------------------------------------ */
+@media (max-width: 1023.98px) {
+  :root {
+    --bottomnav-gap: var(--bottomnav-h);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --bottomnav-gap: 0px;
+  }
+}
+
+/* ------------------------------------------------------------
+   12. Reduce motion — kill the running dot pulse & shimmer
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .dot--pulse {
+    animation: none;
+  }
+
+  .skeleton::after {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   13. Coarse pointer devices: slightly larger tap targets,
+   remove hover-only affordances
+   ------------------------------------------------------------ */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 48px;
+  }
+
+  .chip {
+    min-height: 44px;
+  }
+
+  .nav-item {
+    padding-block: 0.7rem;
+  }
+}

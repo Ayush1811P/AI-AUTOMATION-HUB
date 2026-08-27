@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6b4f">
+  <title>Create Automation — AUTOMATION HB</title>
+  <meta name="description" content="Create a new WhatsApp automation in two simple steps: upload contacts, then write your message and start.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b6b4f'/%3E%3Cpath d='M7.5 12.5l3 3 6-6.5' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="whatsapp" data-nav-mode="flow">
+
+  <div class="app">
+
+    <!-- Desktop sidebar -->
+    <aside class="sidebar" aria-label="Primary">
+      <div class="sidebar__head">
+        <div class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></div>
+        <div>
+          <div class="brand-name">AUTOMATION HB</div>
+          <div class="brand-tag">Automation</div>
+        </div>
+      </div>
+      <nav class="sidebar__nav">
+        <a class="nav-item" data-nav="home" href="index.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>
+          <span class="nav-item__label">Home</span>
+        </a>
+        <a class="nav-item" data-nav="whatsapp" href="whatsapp.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+          <span class="nav-item__label">WhatsApp</span>
+          <span class="nav-tag nav-tag--live"><span data-conn-dot class="dot dot--success"></span>&nbsp;Active</span>
+        </a>
+        <a class="nav-item" data-nav="email" href="email.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+          <span class="nav-item__label">Email</span>
+          
+        </a>
+      </nav>
+      <div class="sidebar__foot">
+        <a class="nav-item" data-nav="settings" href="settings.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
+          <span class="nav-item__label">Settings</span>
+        </a>
+        <button type="button" class="sidebar__collapse" id="sidebarCollapse">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevrons-left"/></svg>
+          <span class="nav-item__label">Collapse sidebar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile top bar -->
+    <header class="topbar">
+      <div class="topbar__title">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></span>
+        <span>Create Automation</span>
+      </div>
+      <div class="topbar__actions">
+        <a class="btn-icon" href="whatsapp.html" aria-label="Close and go back to WhatsApp">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="container container--workflow">
+
+        <!-- Contextual back button (bound by automation.js) -->
+        <button type="button" class="btn btn--ghost btn--sm" id="wizardBack">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+          <span id="wizardBackLabel">WhatsApp Automation</span>
+        </button>
+
+        <!-- Stepper -->
+        <div class="stepper mt-3" role="group" aria-label="Create automation progress">
+          <div class="stepper__step" data-step="1" aria-current="step">
+            <span class="stepper__num" aria-hidden="true">1</span>
+            <span class="stepper__step-label">Contacts</span>
+          </div>
+          <div class="stepper__bar" id="stepBar" aria-hidden="true"><i></i></div>
+          <div class="stepper__step" data-step="2">
+            <span class="stepper__num" aria-hidden="true">2</span>
+            <span class="stepper__step-label">Message &amp; Start</span>
+          </div>
+        </div>
+
+        <!-- Wizard body (rendered by automation.js) -->
+        <div id="wizard" aria-live="polite"></div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/automation.js"></script>
+</body>
+</html>
